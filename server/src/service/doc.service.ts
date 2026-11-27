@@ -5,7 +5,7 @@ import { BizError } from '../common/biz-error';
 import { amount, dec, qty } from '../common/money';
 import { DocStatus } from '../shared/enums';
 import { BizDoc, BizDocLine, SysDocType } from '../entity/biz.entity';
-import { MdItem } from '../entity/md.entity';
+import { MdItem, MdPartner } from '../entity/md.entity';
 import { SysDocSeq, SysUser } from '../entity/sys.entity';
 import { createMdCache, MasterDataService, MdCache } from './master-data.service';
 
@@ -661,6 +661,46 @@ export class DocService {
       .limit(1)
       .getRawOne();
     return md || null;
+  }
+
+  /**
+   * 选中往来单位后带出联系电话/地址：
+   * 先用该客户最近一张填过电话的历史单据，历史数据没有再退回客商档案。
+   */
+  async partnerHint(partnerName: string) {
+    const key = (partnerName || '').trim();
+    if (!key) return null;
+
+    const historical = await this.docRepo
+      .createQueryBuilder('d')
+      .select('d.contactPhone', 'contactPhone')
+      .addSelect('d.contactAddress', 'contactAddress')
+      .where('d.partnerName = :key', { key })
+      .andWhere('d.deleted_at IS NULL')
+      .andWhere(
+        "(d.contactPhone IS NOT NULL AND d.contactPhone <> '') OR (d.contactAddress IS NOT NULL AND d.contactAddress <> '')"
+      )
+      .orderBy('d.bizDate', 'DESC')
+      .addOrderBy('d.id', 'DESC')
+      .limit(1)
+      .getRawOne();
+
+    const master = await this.dataSource
+      .getRepository(MdPartner)
+      .createQueryBuilder('p')
+      .select('p.phone', 'contactPhone')
+      .addSelect('p.address', 'contactAddress')
+      .where('p.name = :key', { key })
+      .andWhere('p.deleted_at IS NULL')
+      .limit(1)
+      .getRawOne();
+
+    const hit = historical || master;
+    if (!hit) return null;
+    return {
+      contactPhone: hit.contactPhone || '',
+      contactAddress: hit.contactAddress || '',
+    };
   }
 
   // ---------------------------------------------------------------

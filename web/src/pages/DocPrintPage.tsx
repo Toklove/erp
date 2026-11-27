@@ -215,14 +215,13 @@ export default function DocPrintPage() {
                       {/* <img src={qrcode2} alt="收款二维码（备用）" /> */}
                     </div>
                   </div>
-                  <div className="print-title-rule" />
 
                   <div className="print-meta">
                     <div className="print-meta-col">
-                      <div className="print-meta-row">
+                      {/* <div className="print-meta-row">
                         <span className="print-meta-label">发货仓库：</span>
                         <span className="print-meta-value">{doc.warehouseName || ''}</span>
-                      </div>
+                      </div> */}
                       <div className="print-meta-row">
                         <span className="print-meta-label">客户名称：</span>
                         <span className="print-meta-value">{doc.partnerName || ''}</span>
@@ -234,20 +233,22 @@ export default function DocPrintPage() {
                     </div>
                     <div className="print-meta-col">
                       <div className="print-meta-row">
+                        <span className="print-meta-label">联系电话：</span>
+                        <span className="print-meta-value">{doc.contactPhone || ''}</span>
+                      </div>
+                             <div className="print-meta-row">
+                        <span className="print-meta-label">摘　　要：</span>
+                        <span className="print-meta-value">{doc.summary || ''}</span>
+                      </div>
+                    </div>
+                    <div className="print-meta-col">
+                      <div className="print-meta-row">
                         <span className="print-meta-label">录单日期：</span>
                         <span className="print-meta-value">{doc.bizDate || ''}</span>
                       </div>
                       <div className="print-meta-row">
                         <span className="print-meta-label">单据编号：</span>
                         <span className="print-meta-value">{doc.docNo || ''}</span>
-                      </div>
-                      <div className="print-meta-row">
-                        <span className="print-meta-label">联系电话：</span>
-                        <span className="print-meta-value">{doc.contactPhone || ''}</span>
-                      </div>
-                      <div className="print-meta-row">
-                        <span className="print-meta-label">摘　　要：</span>
-                        <span className="print-meta-value">{doc.summary || ''}</span>
                       </div>
                     </div>
                   </div>
@@ -311,7 +312,7 @@ export default function DocPrintPage() {
 
                   <div className="print-footer">
                     <div className="print-account">
-                      <span>收款账户：{COMPANY.bankAccount || '＿＿＿＿＿＿＿＿＿＿＿＿'}</span>
+                      <span>广西安特家具有限公司</span>
                       <span>地址：{COMPANY.address}</span>
                     </div>
                     <div className="print-sign">

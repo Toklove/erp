@@ -12,6 +12,8 @@ interface Props {
   disabled?: boolean;
   /** 补全项被选中时回调（可用来带出规格/单位/价格） */
   onPick?: (value: string) => void;
+  /** 输入框失焦时回调（手输完整名称、没点下拉项时也能带出关联信息） */
+  onBlur?: (value: string) => void;
   size?: 'large' | 'middle' | 'small';
   status?: 'error' | 'warning';
   style?: React.CSSProperties;
@@ -28,6 +30,7 @@ export default function AutoCompleteInput({
   placeholder,
   disabled,
   onPick,
+  onBlur,
   size,
   status,
   style,
@@ -88,6 +91,7 @@ export default function AutoCompleteInput({
         onChange?.(v);
         onPick?.(v);
       }}
+      onBlur={() => onBlur?.(value || '')}
       disabled={disabled}
       placeholder={placeholder}
     >

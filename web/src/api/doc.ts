@@ -111,6 +111,12 @@ export const docApi = {
       `/api/doc/autocomplete?field=${field}&keyword=${encodeURIComponent(keyword)}`
     ),
 
+  partnerHint: (name: string) =>
+    http.get<{
+      contactPhone: string;
+      contactAddress: string;
+    } | null>(`/api/doc/partner-hint?name=${encodeURIComponent(name)}`),
+
   itemHint: (name: string) =>
     http.get<{
       itemName: string;

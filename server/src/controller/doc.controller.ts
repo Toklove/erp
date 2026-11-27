@@ -122,4 +122,9 @@ export class DocController {
   async itemHint(@Query('name') name: string) {
     return { success: true, data: await this.docService.itemHint(name || '') };
   }
+
+  @Get('/partner-hint')
+  async partnerHint(@Query('name') name: string) {
+    return { success: true, data: await this.docService.partnerHint(name || '') };
+  }
 }

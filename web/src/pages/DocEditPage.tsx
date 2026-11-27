@@ -156,17 +156,16 @@ export default function DocEditPage() {
     }
   };
 
-  /** 选中往来单位后尝试带出电话和地址 */
+  /** 选中/输入往来单位后，从历史单据（没有则客商档案）带出电话和地址 */
   const onPickPartner = (name: string) => {
-    if (!name) return;
-    mdApi
-      .partners(name)
-      .then(list => {
-        const hit = list.find(p => p.name === name);
-        if (hit) {
-          if (hit.phone) setContactPhone(hit.phone);
-          if (hit.address) setContactAddress(hit.address);
-        }
+    const key = (name || '').trim();
+    if (!key) return;
+    docApi
+      .partnerHint(key)
+      .then(hint => {
+        if (!hint) return;
+        if (hint.contactPhone) setContactPhone(hint.contactPhone);
+        if (hint.contactAddress) setContactAddress(hint.contactAddress);
       })
       .catch(() => undefined);
   };
@@ -418,6 +417,7 @@ export default function DocEditPage() {
             value={partnerName}
             onChange={setPartnerName}
             onPick={onPickPartner}
+            onBlur={onPickPartner}
             placeholder="输入客户/供应商名称"
           />
         </Col>

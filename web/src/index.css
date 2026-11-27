@@ -21,6 +21,7 @@
 /*
  * 这些选择器打在 Ant Design 自己的节点上，页面里没有对应的 class 可以挂。
  * iOS 上 font-size < 16px 的输入框会自动放大；弹窗在窄屏要收进视口。
+ */
 
 html,
 body,
@@ -209,7 +210,9 @@ body {
   color: #000;
   font-family: 'SimSun', '宋体', 'Songti SC', serif;
   font-size: 14px;
-  font-weight: 600;
+  /* 针式打印会把细笔画打糊，字重拉满后再补一圈描边，实际落纸约比原来粗一倍 */
+  font-weight: 900;
+  -webkit-text-stroke: 0.25px #000;
   line-height: 1.5;
   display: flex;
   flex-direction: column;
@@ -230,7 +233,7 @@ body {
 
 .print-page-no {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 900;
   line-height: 1.4;
   padding-top: 2px;
 }
@@ -244,7 +247,7 @@ body {
   justify-content: center;
   text-align: center;
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 900;
   letter-spacing: 2px;
   white-space: nowrap;
   overflow: hidden;
@@ -262,14 +265,6 @@ body {
   width: 21mm;
   height: 21mm;
   display: block;
-}
-
-.print-title-rule {
-  border-top: 2px solid #000;
-  border-bottom: 1px solid #000;
-  height: 2px;
-  margin-bottom: 1.5mm;
-  flex: none;
 }
 
 .print-meta {
@@ -322,7 +317,7 @@ body {
   border: 1px solid #000;
   padding: 1px 3px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 900;
   line-height: 1.3;
   /* 行高固定成 6.2mm，内容必须单行；超长名称用省略号，避免把行撑高 */
   white-space: nowrap;
@@ -331,7 +326,7 @@ body {
 }
 
 .print-table th {
-  font-weight: 700;
+  font-weight: 900;
   text-align: center;
   background: #fff;
   height: 6.3mm;
@@ -357,7 +352,7 @@ body {
 }
 
 .print-table .print-summary td {
-  font-weight: 700;
+  font-weight: 900;
   padding-left: 4px;
 }
 
@@ -447,6 +442,7 @@ body {
     padding: 0;
     min-height: auto;
     overflow: visible !important;
+    font: bold;
   }
 
   /* 手机上点「打印」时 @media print 和 max-width:768px 会同时命中，
