@@ -7,7 +7,7 @@ import { COMPANY } from '../config/company';
 import { fmtMoney, toChineseAmount } from '../utils/cn-money';
 import { exportElementToPng, pngFileName } from '../utils/export-png';
 import qrcode from "../assets/qr.png";
-import qrcode2 from "../assets/qr2.png";
+// import qrcode2 from "../assets/qr2.png";
 
 /** 针式纸上每页固定 8 行明细；不足补空行，超过自动分页 */
 const ROWS_PER_PAGE = 8;
