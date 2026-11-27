@@ -117,7 +117,7 @@ export default function DocListPage() {
       width: 120,
       align: 'right',
       render: (v: string) => (
-        <span style={{ fontVariantNumeric: 'tabular-nums' }}>{fmtMoney(v)}</span>
+        <span className="tabular-nums">{fmtMoney(v)}</span>
       ),
     },
     {
@@ -216,12 +216,12 @@ export default function DocListPage() {
         </Space>
       }
     >
-      <Space wrap style={{ marginBottom: 16, width: '100%' }}>
+      <Space wrap className="mb-4 w-full">
         <Input
           allowClear
           prefix={<SearchOutlined />}
           placeholder="单号 / 往来单位 / 摘要"
-          style={{ width: isMobile ? '100%' : 240 }}
+          className={isMobile ? 'w-full' : 'w-60'}
           value={keyword}
           onChange={e => {
             setKeyword(e.target.value);
@@ -231,7 +231,7 @@ export default function DocListPage() {
         <Select
           allowClear
           placeholder="单据类型"
-          style={{ width: isMobile ? 'calc(131% - 4px)' : 140 }}
+          className={isMobile ? 'w-[calc(131%-4px)]' : 'w-[140px]'}
           value={docType}
           onChange={v => {
             setDocType(v);
@@ -242,7 +242,7 @@ export default function DocListPage() {
         <Select
           allowClear
           placeholder="状态" 
-          style={{ width: isMobile ? 'calc(120% - 4px)' : 120 }}
+          className={isMobile ? 'w-[calc(120%-4px)]' : 'w-[120px]'}
           value={status}
           onChange={v => {
             setStatus(v);
@@ -252,7 +252,7 @@ export default function DocListPage() {
         />
         <RangePicker
           allowClear
-          style={{ width: isMobile ? '100%' : undefined }}
+          className={isMobile ? 'w-full' : undefined}
           onChange={v => {
             if (!v || !v[0] || !v[1]) {
               setRange(null);

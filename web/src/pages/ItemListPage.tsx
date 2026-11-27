@@ -125,11 +125,11 @@ export default function ItemListPage() {
 
   return (
     <div>
-      <Space wrap style={{ marginBottom: 16, width: '100%' }}>
+      <Space wrap className="mb-4 w-full">
         <Input.Search
           placeholder="编码 / 名称 / 条码"
           allowClear
-          style={{ width: isMobile ? '100%' : 260 }}
+          className={isMobile ? 'w-full' : 'w-[260px]'}
           onSearch={v => {
             setPage(1);
             setKeyword(v);
@@ -187,10 +187,10 @@ export default function ItemListPage() {
             <Input />
           </Form.Item>
           <Form.Item name="baseUnitId" label="基本单位 ID" initialValue={1}>
-            <InputNumber min={1} style={{ width: '100%' }} />
+            <InputNumber min={1} className="w-full" />
           </Form.Item>
           <Form.Item name="refCost" label="参考成本">
-            <InputNumber min={0} precision={2} style={{ width: '100%' }} />
+            <InputNumber min={0} precision={2} className="w-full" />
           </Form.Item>
         </Form>
       </Modal>

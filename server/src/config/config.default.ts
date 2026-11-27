@@ -53,7 +53,7 @@ function resolveDb() {
     host,
     port,
     username: process.env.MYSQL_USERNAME || process.env.DB_USER || 'root',
-    password: process.env.MYSQL_PASSWORD || process.env.DB_PASS || '123456',
+    password: process.env.MYSQL_PASSWORD || process.env.DB_PASS || 'GXNNante2026',
     database: process.env.MYSQL_DATABASE || process.env.DB_NAME || 'erp',
   };
 }

@@ -147,7 +147,7 @@ export default function WxBindModal({ open, onClose }: Props) {
       width={420}
       title={
         <Space size={8}>
-          <WechatOutlined style={{ color: '#07c160' }} />
+          <WechatOutlined className="text-[#07c160]" />
           微信绑定
         </Space>
       }
@@ -159,7 +159,7 @@ export default function WxBindModal({ open, onClose }: Props) {
             showIcon
             message="操作失败"
             description={error}
-            style={{ marginBottom: 12 }}
+            className="mb-3"
             action={
               <Button size="small" onClick={loadStatus}>
                 重试
@@ -169,7 +169,7 @@ export default function WxBindModal({ open, onClose }: Props) {
         ) : null}
 
         {status?.bound ? (
-          <Space direction="vertical" size={16} style={{ width: '100%' }}>
+          <Space direction="vertical" size={16} className="w-full">
             <Alert
               type="success"
               showIcon
@@ -182,7 +182,7 @@ export default function WxBindModal({ open, onClose }: Props) {
                 </span>
               }
             />
-            <Space direction="vertical" size={4} style={{ width: '100%' }}>
+            <Space direction="vertical" size={4} className="w-full">
               <Typography.Text type="secondary">
                 换微信需要先解绑，再用新微信重新绑定。
               </Typography.Text>
@@ -198,7 +198,7 @@ export default function WxBindModal({ open, onClose }: Props) {
             </Space>
           </Space>
         ) : (
-          <Space direction="vertical" size={14} style={{ width: '100%' }}>
+          <Space direction="vertical" size={14} className="w-full">
             {status && !status.configured ? (
               <Alert
                 type="warning"
@@ -217,8 +217,10 @@ export default function WxBindModal({ open, onClose }: Props) {
             </Typography.Text>
 
             {code ? (
-              <div className="wx-bind-code-box">
-                <div className="wx-bind-code">{code.code}</div>
+              <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-[#07c160] bg-[#f6ffed] px-4 py-3 text-center">
+                <div className="pl-2 font-mono text-[30px] font-bold leading-tight tracking-[8px] text-[#07c160]">
+                  {code.code}
+                </div>
                 <Space size={8} wrap>
                   <Typography.Text type={remain > 0 ? 'secondary' : 'danger'}>
                     {remain > 0 ? `剩余 ${fmtSeconds(remain)}` : '已过期，请重新生成'}
@@ -234,7 +236,7 @@ export default function WxBindModal({ open, onClose }: Props) {
                     重新生成
                   </Button>
                 </Space>
-                <Typography.Text type="secondary" style={{ fontSize: 12 }}>
+                <Typography.Text type="secondary" className="text-xs">
                   页面会自动检测绑定结果，小程序绑定成功后这里会变成「已绑定」。
                 </Typography.Text>
               </div>

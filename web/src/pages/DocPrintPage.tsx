@@ -10,14 +10,32 @@ import qrcode from "../assets/qr.png";
 import qrcode2 from "../assets/qr2.png";
 
 /** 明细至少补齐到这么多行，针式纸上是常见做法 */
-const MIN_ROWS = 0;
+const MIN_ROWS = 8;
 
 /**
- * 纸张宽度（mm），必须与 index.css 里 .print-sheet 的 width 保持一致。
+ * 纸张宽度（mm），必须与下方 sheet 的 w-[225mm] 保持一致。
  * 1in = 25.4mm = 96px，这个换算跟设备无关，所以能直接算出纸张的 CSS 像素宽度。
  */
 const SHEET_WIDTH_MM = 225;
 const SHEET_WIDTH_PX = (SHEET_WIDTH_MM / 25.4) * 96;
+
+const previewClass =
+  'relative w-full print:!static print:!h-auto print:!w-auto print:!overflow-visible';
+const sheetClass =
+  "mx-auto box-border flex min-h-[130mm] w-[225mm] flex-col justify-between bg-white px-[8mm] py-[6mm] text-[12px] leading-[1.5] text-black shadow-[0_2px_12px_rgba(0,0,0,0.12)] [font-family:SimSun,'宋体','Songti_SC',serif] print:m-0 print:min-h-0 print:w-auto print:p-0 print:shadow-none print:!static print:!transform-none";
+const metaRowClass = 'flex items-baseline overflow-hidden text-ellipsis whitespace-nowrap leading-[1.7]';
+const metaLabelClass = 'shrink-0 text-black';
+const metaValueClass = 'min-w-0 flex-1 overflow-hidden text-ellipsis border-b border-dotted border-[#666] pl-0.5';
+const tableClass =
+  'mt-0.5 w-full table-fixed border-collapse [&_td]:break-all [&_td]:border [&_td]:border-black [&_td]:px-[3px] [&_td]:py-0.5 [&_td]:text-xs [&_td]:leading-[1.45] [&_th]:break-all [&_th]:border [&_th]:border-black [&_th]:bg-white [&_th]:px-[3px] [&_th]:py-0.5 [&_th]:text-center [&_th]:text-xs [&_th]:font-bold [&_th]:leading-[1.45]';
+const footLineClass = 'flex justify-between gap-3 leading-[1.8]';
+const signItemClass = 'flex-1 whitespace-nowrap';
+
+/** 屏幕预览；打印时用 ! 盖掉手机端的内边距和 JS 写上的缩放 */
+const shellCls =
+  'min-h-screen bg-[#f0f2f5] py-6 max-md:overflow-x-auto max-md:px-2 max-md:py-3 print:!min-h-0 print:!overflow-visible print:!bg-white print:!p-0';
+const toolbarCls =
+  'mx-auto mb-4 box-border flex w-[225mm] max-w-full justify-end gap-2 max-md:w-auto max-md:px-2 print:!hidden';
 
 export default function DocPrintPage() {
   const { id } = useParams();
@@ -131,14 +149,14 @@ export default function DocPrintPage() {
 
   if (loading) {
     return (
-      <div className="print-shell" style={{ display: 'flex', justifyContent: 'center', paddingTop: 120 }}>
+      <div className={`${shellCls} flex justify-center pt-[120px]`}>
         <Spin size="large" />
       </div>
     );
   }
 
   if (!doc) {
-    return <div className="print-shell">单据不存在</div>;
+    return <div className={shellCls}>单据不存在</div>;
   }
 
   const scaled = previewScale < 1 && previewHeight != null;
@@ -155,10 +173,10 @@ export default function DocPrintPage() {
     : undefined;
 
   return (
-    <div className="print-shell" ref={shellRef}>
-      <div className="print-toolbar">
+    <div className={shellCls} ref={shellRef}>
+      <div className={toolbarCls}>
         <Space wrap>
-          {printed && <span style={{ color: '#999', fontSize: 12 }}>已计入打印次数</span>}
+          {printed && <span className="text-xs text-[#999]">已计入打印次数</span>}
           <Button icon={<CloseOutlined />} onClick={() => window.close()}>
             关闭
           </Button>
@@ -173,63 +191,63 @@ export default function DocPrintPage() {
 
       {/* 缩放容器：屏幕够宽时纸张保持 225mm 并居中；放不下时由 JS 缩放并补足高度 */}
       <div
-        className={`print-preview${scaled ? ' is-scaled' : ''}`}
+        className={`${previewClass}${scaled ? ' overflow-hidden' : ''}`}
         style={scaled ? { height: previewHeight } : undefined}
       >
-        <div className="print-sheet" ref={sheetRef} style={sheetStyle}>
+        <div className={sheetClass} ref={sheetRef} style={sheetStyle}>
 <div>
-          <div className="print-title">
+          <div className="pb-1 text-center text-[21px] font-bold tracking-[3px]">
           {COMPANY.name}
           {doc.docTypeName || '销售单'}
         </div>
-        <div className="print-title-rule" />
+        <div className="mb-1.5 h-[2px] border-t-2 border-b border-black" />
 
-        <div className="print-meta">
-          <div className="print-meta-col">
-            <div className="print-meta-row">
-              <span className="print-meta-label">发货仓库：</span>
-              <span className="print-meta-value">{doc.warehouseName || ''}</span>
+        <div className="mb-1 flex justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <div className={metaRowClass}>
+              <span className={metaLabelClass}>发货仓库：</span>
+              <span className={metaValueClass}>{doc.warehouseName || ''}</span>
             </div>
-            <div className="print-meta-row">
-              <span className="print-meta-label">客户名称：</span>
-              <span className="print-meta-value">{doc.partnerName || ''}</span>
+            <div className={metaRowClass}>
+              <span className={metaLabelClass}>客户名称：</span>
+              <span className={metaValueClass}>{doc.partnerName || ''}</span>
             </div>
-            <div className="print-meta-row">
-              <span className="print-meta-label">联系地址：</span>
-              <span className="print-meta-value">{doc.contactAddress || ''}</span>
+            <div className={metaRowClass}>
+              <span className={metaLabelClass}>联系地址：</span>
+              <span className={metaValueClass}>{doc.contactAddress || ''}</span>
             </div>
           </div>
-          <div className="print-meta-col">
-            <div className="print-meta-row">
-              <span className="print-meta-label">录单日期：</span>
-              <span className="print-meta-value">{doc.bizDate || ''}</span>
+          <div className="min-w-0 flex-1">
+            <div className={metaRowClass}>
+              <span className={metaLabelClass}>录单日期：</span>
+              <span className={metaValueClass}>{doc.bizDate || ''}</span>
             </div>
-            <div className="print-meta-row">
-              <span className="print-meta-label">单据编号：</span>
-              <span className="print-meta-value">{doc.docNo || ''}</span>
+            <div className={metaRowClass}>
+              <span className={metaLabelClass}>单据编号：</span>
+              <span className={metaValueClass}>{doc.docNo || ''}</span>
             </div>
-            <div className="print-meta-row">
-              <span className="print-meta-label">联系电话：</span>
-              <span className="print-meta-value">{doc.contactPhone || ''}</span>
+            <div className={metaRowClass}>
+              <span className={metaLabelClass}>联系电话：</span>
+              <span className={metaValueClass}>{doc.contactPhone || ''}</span>
             </div>
-            <div className="print-meta-row">
-              <span className="print-meta-label">摘　　要：</span>
-              <span className="print-meta-value">{doc.summary || ''}</span>
+            <div className={metaRowClass}>
+              <span className={metaLabelClass}>摘　　要：</span>
+              <span className={metaValueClass}>{doc.summary || ''}</span>
             </div>
           </div>
         </div>
 
-        <table className="print-table">
+        <table className={tableClass}>
           <colgroup>
-            <col style={{ width: '7%' }} />
-            <col style={{ width: '25%' }} />
-            <col style={{ width: '13%' }} />
-            <col style={{ width: '9%' }} />
-            <col style={{ width: '7%' }} />
-            <col style={{ width: '9%' }} />
-            <col style={{ width: '10%' }} />
-            <col style={{ width: '11%' }} />
-            <col style={{ width: '9%' }} />
+            <col className="w-[7%]" />
+            <col className="w-[25%]" />
+            <col className="w-[13%]" />
+            <col className="w-[9%]" />
+            <col className="w-[7%]" />
+            <col className="w-[9%]" />
+            <col className="w-[10%]" />
+            <col className="w-[11%]" />
+            <col className="w-[9%]" />
           </colgroup>
           <thead>
             <tr>
@@ -247,14 +265,14 @@ export default function DocPrintPage() {
           <tbody>
             {rows.map((l, i) => (
               <tr key={i}>
-                <td className="center">{l.itemName ? i + 1 : ''}</td>
+                <td className="text-center">{l.itemName ? i + 1 : ''}</td>
                 <td>{l.itemName || ''}</td>
                 <td>{l.itemSpec || ''}</td>
                 <td>{l.itemColor || ''}</td>
-                <td className="center">{l.unitName || ''}</td>
-                <td className="num">{l.itemName ? Number(l.qty || 0).toFixed(2) : ''}</td>
-                <td className="num">{l.itemName ? fmtMoney(l.price) : ''}</td>
-                <td className="num">{l.itemName ? fmtMoney(l.amount) : ''}</td>
+                <td className="text-center">{l.unitName || ''}</td>
+                <td className="text-right tabular-nums">{l.itemName ? Number(l.qty || 0).toFixed(2) : ''}</td>
+                <td className="text-right tabular-nums">{l.itemName ? fmtMoney(l.price) : ''}</td>
+                <td className="text-right tabular-nums">{l.itemName ? fmtMoney(l.amount) : ''}</td>
                 <td>{l.remark || ''}</td>
               </tr>
             ))}
@@ -264,9 +282,10 @@ export default function DocPrintPage() {
 
         <div className="">
           <div>
-          <div className="print-foot-line">
+          <div className={footLineClass}>
             <div>
-            <img src={qrcode} alt="Logo" width="100px" height="100px" /><img src={qrcode2} alt="Logo" width="100px" height="100px" />
+            <img src={qrcode} alt="Logo" className="inline-block h-[100px] w-[100px] max-w-none" />
+            {/* <img src={qrcode2} alt="Logo" className="inline-block h-[100px] w-[100px] max-w-none" /> */}
             </div>
            <div>
              <span>
@@ -285,14 +304,14 @@ export default function DocPrintPage() {
            </div>
           </div>
     
-          <div className="print-foot-line" style={{ marginTop: 4 }}>
+          <div className={`${footLineClass} mt-1`}>
             <span>收款账户：{COMPANY.bankAccount || '＿＿＿＿＿＿＿＿＿＿＿＿'}</span>
             <span>地址：{COMPANY.address}</span>
           </div>
-          <div className="print-sign">
-            <span className="print-sign-item">制单人：{doc.creatorName || ''}</span>
-            <span className="print-sign-item">经手人：{doc.handler || ''}</span>
-            <span className="print-sign-item">客户签字：＿＿＿＿＿＿＿＿</span>
+          <div className="mt-2.5 flex justify-between gap-3 leading-[2]">
+            <span className={signItemClass}>制单人：{doc.creatorName || ''}</span>
+            <span className={signItemClass}>经手人：{doc.handler || ''}</span>
+            <span className={signItemClass}>客户签字：＿＿＿＿＿＿＿＿</span>
           </div>
           </div>
         </div>

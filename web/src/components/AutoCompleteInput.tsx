@@ -50,7 +50,7 @@ export default function AutoCompleteInput({
               label: (
                 <span>
                   {item.value}
-                  <span style={{ float: 'right', color: '#bbb', fontSize: 12 }}>
+                  <span className="float-right text-xs text-[#bbb]">
                     {Number(item.cnt) > 1 ? `用过 ${item.cnt} 次` : ''}
                   </span>
                 </span>
@@ -76,7 +76,8 @@ export default function AutoCompleteInput({
     <AutoComplete
       value={value}
       options={options}
-      style={style ?? { width: '100%' }}
+      className={style ? undefined : 'w-full'}
+      style={style}
       onSearch={search}
       onFocus={onFocus}
       onChange={v => {

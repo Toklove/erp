@@ -165,7 +165,7 @@ export default function ImportPage() {
   ];
 
   const tagList = (title: string, list: string[], color?: string) => (
-    <div style={{ marginBottom: 8 }}>
+    <div className="mb-2">
       <Text type="secondary">{title}：</Text>
       {list.length ? (
         list.map(v => (
@@ -180,7 +180,7 @@ export default function ImportPage() {
   );
 
   return (
-    <Space direction="vertical" size={16} style={{ width: '100%' }}>
+    <Space direction="vertical" size={16} className="w-full">
       <Card
         size="small"
         title={
@@ -207,7 +207,7 @@ export default function ImportPage() {
             value={rawText}
             onChange={e => setRawText(e.target.value)}
             placeholder="把管家婆导出的三张表（单据 / 单据详情 / 草稿）粘贴到这里，支持顶层数组或 {单据: [], 单据详情: [], 草稿: []}"
-            style={{ fontFamily: 'Consolas, Menlo, monospace', fontSize: 12 }}
+            className="font-mono text-xs"
           />
         ) : (
           <Upload.Dragger beforeUpload={onUpload} showUploadList={false} accept=".json,application/json">
@@ -219,7 +219,7 @@ export default function ImportPage() {
           </Upload.Dragger>
         )}
 
-        <Space wrap style={{ marginTop: 8 }}>
+        <Space wrap className="mt-2">
           <Button size="small" type="link" onClick={() => setRawText(SAMPLE_JSON)}>
             填入示例数据
           </Button>
@@ -232,32 +232,32 @@ export default function ImportPage() {
       <Card size="small" title="导入选项">
         <Row gutter={[16, 12]}>
           <Col xs={24} md={8}>
-            <div className="field-label">重复单据处理</div>
+            <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">重复单据处理</div>
             <Radio.Group value={mode} onChange={e => setMode(e.target.value)} optionType="button">
               <Radio.Button value="skip">跳过已存在</Radio.Button>
               <Radio.Button value="replace">覆盖已存在</Radio.Button>
             </Radio.Group>
-            <div style={{ marginTop: 4 }}>
-              <Text type="secondary" style={{ fontSize: 12 }}>
+            <div className="mt-1">
+              <Text type="secondary" className="text-xs">
                 已过账的单据不会被覆盖
               </Text>
             </div>
           </Col>
           <Col xs={12} md={5}>
-            <div className="field-label">含草稿表</div>
+            <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">含草稿表</div>
             <Switch checked={includeDrafts} onChange={setIncludeDrafts} />
           </Col>
           <Col xs={12} md={5}>
-            <div className="field-label">存货自动建档</div>
+            <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">存货自动建档</div>
             <Switch checked={autoCreateItems} onChange={setAutoCreateItems} />
           </Col>
           <Col xs={12} md={6}>
-            <div className="field-label">往来单位自动建档</div>
+            <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">往来单位自动建档</div>
             <Switch checked={autoCreatePartners} onChange={setAutoCreatePartners} />
           </Col>
         </Row>
 
-        <Divider style={{ margin: '16px 0 12px' }} />
+        <Divider className="!my-3" />
         <Space wrap>
           <Button
             icon={<FileSearchOutlined />}
@@ -278,8 +278,8 @@ export default function ImportPage() {
             执行导入
           </Button>
         </Space>
-        <div style={{ marginTop: 8 }}>
-          <Text type="secondary" style={{ fontSize: 12 }}>
+        <div className="mt-2">
+          <Text type="secondary" className="text-xs">
             建议先预览确认「会新建哪些档案、跳过哪些单据」，再执行写入。历史单据只导入不冲库存。
           </Text>
         </div>
@@ -308,7 +308,7 @@ export default function ImportPage() {
             </Col>
           </Row>
 
-          <Divider style={{ margin: '16px 0 8px' }} />
+          <Divider className="!mt-4 !mb-2" />
           {tagList('物料已匹配', preview.itemsMatched, 'green')}
           {tagList('物料将自动建档', preview.itemsToCreate, 'orange')}
           {tagList('往来单位已匹配', preview.partnersMatched, 'green')}
@@ -322,12 +322,12 @@ export default function ImportPage() {
             <Alert
               type="warning"
               showIcon
-              style={{ marginTop: 8 }}
+              className="mt-2"
               message={`有 ${preview.errors.length} 条解析告警（对应单据会被跳过）`}
               description={
                 <Space direction="vertical" size={2}>
                   {preview.errors.slice(0, 10).map((e, i) => (
-                    <Text key={i} style={{ fontSize: 12 }}>
+                    <Text key={i} className="text-xs">
                       第 {e.index + 1} 行 {e.docNo || '(无单号)'}：{e.message}
                     </Text>
                   ))}
@@ -338,7 +338,7 @@ export default function ImportPage() {
 
           {preview.samples.length > 0 && (
             <>
-              <Title level={5} style={{ marginTop: 16 }}>
+              <Title level={5} className="!mt-4">
                 单据样例（最多 20 张）
               </Title>
               <Table<ImportSample>
@@ -364,7 +364,7 @@ export default function ImportPage() {
           {(result.createdItems.length > 0 ||
             result.createdPartners.length > 0 ||
             result.createdDocTypes.length > 0) && (
-            <Descriptions column={1} size="small" style={{ marginTop: 12 }} bordered>
+            <Descriptions column={1} size="small" className="mt-3" bordered>
               {result.createdItems.length > 0 && (
                 <Descriptions.Item label="自动建档物料">
                   <Space wrap>
@@ -404,12 +404,12 @@ export default function ImportPage() {
             <Alert
               type="error"
               showIcon
-              style={{ marginTop: 12 }}
+              className="mt-3"
               message={`${result.errors.length} 张单据导入失败`}
               description={
                 <Space direction="vertical" size={2}>
                   {result.errors.slice(0, 20).map((e, i) => (
-                    <Text key={i} style={{ fontSize: 12 }}>
+                    <Text key={i} className="text-xs">
                       {e.docNo}：{e.message}
                     </Text>
                   ))}

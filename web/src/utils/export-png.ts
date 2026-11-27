@@ -2,7 +2,7 @@
  * 把打印用的单据 DOM 截成 PNG 并下载。
  *
  * 为什么要在离屏副本上截，而不是直接截屏幕上那个元素：
- * 手机上预览时 .print-sheet 会被 transform: scale(n) 等比缩小（见 DocPrintPage），
+ * 手机上预览时单据纸张会被 transform: scale(n) 等比缩小（见 DocPrintPage），
  * 直接截取只会得到一张缩小版、还带着 position: absolute 的定位。
  * 所以这里复制一份、清掉根节点的内联样式，让它按纸张原始 225mm 重新排版，
  * 截出来的才是真实打印尺寸的画面。
@@ -79,7 +79,7 @@ function downloadBlob(blob: Blob, fileName: string): void {
 /**
  * 把元素渲染成 PNG 并触发下载。
  *
- * @param source 要导出的元素（通常是 .print-sheet）
+ * @param source 要导出的元素（通常是打印页上的纸张节点）
  * @param fileName 下载的文件名，建议用 pngFileName() 生成，会补上 .png
  */
 export async function exportElementToPng(
@@ -89,7 +89,7 @@ export async function exportElementToPng(
 ): Promise<ExportPngResult> {
   // 离屏舞台：移出可视区但仍正常参与布局，html2canvas 需要真实尺寸
   const stage = document.createElement('div');
-  stage.className = 'png-export-stage';
+  stage.className = 'pointer-events-none fixed top-0 left-[-100000px] -z-10 bg-white';
   const clone = source.cloneNode(true) as HTMLElement;
   clone.removeAttribute('style'); // 去掉预览缩放用的 transform / position
   stage.appendChild(clone);

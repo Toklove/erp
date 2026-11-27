@@ -10,7 +10,7 @@ import { fmtMoney, toChineseAmount } from './format';
  * 看到、保存下来的单据和电脑端打印出来的完全一致，只能按同一份版式用
  * canvas 重画，再导出 png（保存到相册后可打印，或直接发给打印店）。
  *
- * 所有尺寸都从 web/src/index.css 的 .print-sheet 换算：
+ * 所有尺寸都从 Web 端打印页的纸张样式换算（225mm 宽、内边距 6mm 8mm）：
  *   纸张宽 225mm，1in = 25.4mm = 96px  =>  850.39px
  *   padding 6mm 8mm                    =>  22.68px / 30.24px
  *   字号 12px、行高 1.5、标题 21px、表格 9 列 7/25/13/9/7/9/10/11/9 %

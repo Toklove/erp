@@ -80,7 +80,7 @@ export default function BasicLayout() {
   );
 
   return (
-    <Layout style={{ minHeight: '100vh' }}>
+    <Layout className="min-h-screen">
       {isMobile ? (
         <Drawer
           placement="left"
@@ -90,18 +90,22 @@ export default function BasicLayout() {
           closable={false}
           styles={{ body: { padding: 0, background: '#001529' }, header: { display: 'none' } }}
         >
-          <div className="app-brand">仓库 ERP</div>
+          <div className="flex h-14 items-center justify-center font-semibold tracking-wide text-white">
+            仓库 ERP
+          </div>
           {menu}
         </Drawer>
       ) : (
         <Sider theme="dark" width={200}>
-          <div className="app-brand">仓库 ERP</div>
+          <div className="flex h-14 items-center justify-center font-semibold tracking-wide text-white">
+            仓库 ERP
+          </div>
           {menu}
         </Sider>
       )}
 
       <Layout>
-        <Header className="app-header">
+        <Header className="flex items-center justify-end bg-white px-6 max-md:h-12 max-md:px-2 max-md:leading-[48px]">
           <Space size={8}>
             {isMobile && (
               <Button
@@ -114,7 +118,7 @@ export default function BasicLayout() {
             <Tag icon={<UserOutlined />}>{user?.realName || user?.username || '未登录'}</Tag>
             <Button
               type="text"
-              icon={<WechatOutlined style={{ color: '#07c160' }} />}
+              icon={<WechatOutlined className="text-[#07c160]" />}
               onClick={() => setWxOpen(true)}
             >
               {isMobile ? '' : '绑定微信'}
@@ -124,8 +128,8 @@ export default function BasicLayout() {
             </Button>
           </Space>
         </Header>
-        <Content className="app-content">
-          <Typography.Title level={isMobile ? 5 : 4} style={{ marginTop: 0 }}>
+        <Content className="p-6 max-md:p-3 max-md:[&_.ant-card-body]:p-3 max-md:[&_.ant-table-cell_.ant-btn-sm]:h-[30px] max-md:[&_.ant-table-cell_.ant-btn-sm]:px-1.5">
+          <Typography.Title level={isMobile ? 5 : 4} className="!mt-0">
             {titleOf(location.pathname)}
           </Typography.Title>
           <Outlet />

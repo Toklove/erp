@@ -292,7 +292,7 @@ export default function DocEditPage() {
           size="small"
           min={0}
           precision={4}
-          style={{ width: '100%' }}
+          className="w-full"
           value={v}
           onChange={val => patch(r.key, { qty: Number(val) || 0 })}
         />
@@ -307,7 +307,7 @@ export default function DocEditPage() {
           size="small"
           min={0}
           precision={2}
-          style={{ width: '100%' }}
+          className="w-full"
           value={v}
           onChange={val => patch(r.key, { price: Number(val) || 0 })}
         />
@@ -318,7 +318,7 @@ export default function DocEditPage() {
       width: 120,
       align: 'right',
       render: (_, r) => (
-        <span style={{ fontVariantNumeric: 'tabular-nums' }}>{fmtMoney(amountOf(r))}</span>
+        <span className="tabular-nums">{fmtMoney(amountOf(r))}</span>
       ),
     },
     {
@@ -380,30 +380,30 @@ export default function DocEditPage() {
     >
       <Row gutter={16}>
         <Col xs={24} sm={12} md={6}>
-          <div className="field-label">单据类型</div>
+          <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">单据类型</div>
           <Select
-            style={{ width: '100%' }}
+            className="w-full"
             value={docTypeCode}
             onChange={setDocTypeCode}
             options={types.map(t => ({ value: t.code, label: t.name }))}
           />
         </Col>
         <Col xs={24} sm={12} md={6}>
-          <div className="field-label">单据编号</div>
+          <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">单据编号</div>
           <Input value={docNo} placeholder={editingId ? '' : '保存后自动生成'} disabled />
         </Col>
         <Col xs={24} sm={12} md={6}>
-          <div className="field-label">单据日期</div>
+          <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">单据日期</div>
           <DatePicker
-            style={{ width: '100%' }}
+            className="w-full"
             value={dayjs(bizDate)}
             onChange={d => setBizDate(d ? d.format('YYYY-MM-DD') : dayjs().format('YYYY-MM-DD'))}
           />
         </Col>
         <Col xs={24} sm={12} md={6}>
-          <div className="field-label">发货仓库</div>
+          <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">发货仓库</div>
           <Select
-            style={{ width: '100%' }}
+            className="w-full"
             value={warehouseId}
             onChange={setWarehouseId}
             placeholder="选择仓库"
@@ -412,7 +412,7 @@ export default function DocEditPage() {
         </Col>
 
         <Col xs={24} sm={12} md={6}>
-          <div className="field-label">往来单位</div>
+          <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">往来单位</div>
           <AutoCompleteInput
             field="partner"
             value={partnerName}
@@ -422,26 +422,26 @@ export default function DocEditPage() {
           />
         </Col>
         <Col xs={24} sm={12} md={6}>
-          <div className="field-label">联系电话</div>
+          <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">联系电话</div>
           <Input value={contactPhone} onChange={e => setContactPhone(e.target.value)} />
         </Col>
         <Col xs={24} sm={12} md={6}>
-          <div className="field-label">经办人</div>
+          <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">经办人</div>
           <AutoCompleteInput field="handler" value={handler} onChange={setHandler} />
         </Col>
         <Col xs={24} sm={12} md={6}>
-          <div className="field-label">部门</div>
+          <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">部门</div>
           <Input value={department} onChange={e => setDepartment(e.target.value)} />
         </Col>
 
         <Col xs={24} md={12}>
-          <div className="field-label">联系地址</div>
+          <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">联系地址</div>
           <Input value={contactAddress} onChange={e => setContactAddress(e.target.value)} />
         </Col>
         <Col xs={24} sm={12} md={6}>
-          <div className="field-label">已收金额</div>
+          <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">已收金额</div>
           <InputNumber
-            style={{ width: '100%' }}
+            className="w-full"
             min={0}
             precision={2}
             value={paidAmount}
@@ -449,7 +449,7 @@ export default function DocEditPage() {
           />
         </Col>
         <Col xs={24} sm={12} md={6}>
-          <div className="field-label">摘要</div>
+          <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">摘要</div>
           <AutoCompleteInput
             field="summary"
             value={summary}
@@ -458,19 +458,19 @@ export default function DocEditPage() {
           />
         </Col>
 
-        <Col span={24} style={{ marginTop: 8 }}>
-          <div className="field-label">备注</div>
+        <Col span={24} className="mt-2">
+          <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">备注</div>
           <Input value={remark} onChange={e => setRemark(e.target.value)} />
         </Col>
       </Row>
 
-      <Divider titlePlacement="left" style={{ marginTop: 24 }}>
+      <Divider titlePlacement="left" className="!mt-6">
         单据明细
       </Divider>
 
       {isMobile ? (
         /* 手机上明细表宽度 1250px 根本没法填，改成一行一张卡片 */
-        <Space direction="vertical" size={12} style={{ width: '100%' }}>
+        <Space direction="vertical" size={12} className="w-full">
           {lines.map((l, index) => (
             <Card
               key={l.key}
@@ -489,7 +489,7 @@ export default function DocEditPage() {
             >
               <Row gutter={[8, 8]}>
                 <Col span={24}>
-                  <div className="field-label">存货名称</div>
+                  <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">存货名称</div>
                   <AutoCompleteInput
                     field="item"
                     value={l.itemName}
@@ -499,7 +499,7 @@ export default function DocEditPage() {
                   />
                 </Col>
                 <Col span={12}>
-                  <div className="field-label">规格</div>
+                  <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">规格</div>
                   <AutoCompleteInput
                     field="spec"
                     value={l.itemSpec}
@@ -507,7 +507,7 @@ export default function DocEditPage() {
                   />
                 </Col>
                 <Col span={12}>
-                  <div className="field-label">颜色</div>
+                  <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">颜色</div>
                   <AutoCompleteInput
                     field="color"
                     value={l.itemColor}
@@ -515,38 +515,38 @@ export default function DocEditPage() {
                   />
                 </Col>
                 <Col span={8}>
-                  <div className="field-label">单位</div>
+                  <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">单位</div>
                   <Input
                     value={l.unitName}
                     onChange={e => patch(l.key, { unitName: e.target.value })}
                   />
                 </Col>
                 <Col span={8}>
-                  <div className="field-label">数量</div>
+                  <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">数量</div>
                   <InputNumber
                     min={0}
                     precision={4}
-                    style={{ width: '100%' }}
+                    className="w-full"
                     value={l.qty}
                     onChange={val => patch(l.key, { qty: Number(val) || 0 })}
                   />
                 </Col>
                 <Col span={8}>
-                  <div className="field-label">单价</div>
+                  <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">单价</div>
                   <InputNumber
                     min={0}
                     precision={2}
-                    style={{ width: '100%' }}
+                    className="w-full"
                     value={l.price}
                     onChange={val => patch(l.key, { price: Number(val) || 0 })}
                   />
                 </Col>
                 <Col span={24}>
-                  <div className="field-label">金额</div>
-                  <b style={{ fontVariantNumeric: 'tabular-nums' }}>{fmtMoney(amountOf(l))}</b>
+                  <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">金额</div>
+                  <b className="tabular-nums">{fmtMoney(amountOf(l))}</b>
                 </Col>
                 <Col span={24}>
-                  <div className="field-label">备注</div>
+                  <div className="mb-1 text-xs whitespace-normal text-[#8c8c8c]">备注</div>
                   <Input
                     value={l.remark}
                     onChange={e => patch(l.key, { remark: e.target.value })}
@@ -585,15 +585,15 @@ export default function DocEditPage() {
         />
       )}
 
-      <div className="doc-total-bar">
-        <Space size={32}>
+      <div className="mt-4 rounded-md border border-[#f0f0f0] bg-[#fafafa] px-4 py-3 text-right max-md:px-3 max-md:py-2.5 max-md:text-left">
+        <Space size={32} className="max-md:!w-full max-md:!flex-col max-md:!items-start max-md:!gap-1">
           <span>
             合计数量：<b>{totalQty.toFixed(2)}</b>
           </span>
           <span>
-            合计金额：<b style={{ fontSize: 18 }}>{fmtMoney(totalAmount)}</b>
+            合计金额：<b className="text-lg">{fmtMoney(totalAmount)}</b>
           </span>
-          <span style={{ color: '#888' }}>大写：{toChineseAmount(totalAmount)}</span>
+          <span className="text-[#888]">大写：{toChineseAmount(totalAmount)}</span>
         </Space>
       </div>
     </Card>

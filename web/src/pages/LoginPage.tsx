@@ -26,17 +26,9 @@ export default function LoginPage() {
   };
 
   return (
-    <div
-      style={{
-        height: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        background: '#f0f2f5',
-      }}
-    >
-      <Card style={{ width: 380 }}>
-        <Typography.Title level={4} style={{ textAlign: 'center' }}>
+    <div className="flex h-screen items-center justify-center bg-[#f0f2f5]">
+      <Card className="w-[380px] max-w-full">
+        <Typography.Title level={4} className="text-center">
           仓库 ERP
         </Typography.Title>
         <Form layout="vertical" onFinish={onFinish} initialValues={{ username: 'admin' }}>

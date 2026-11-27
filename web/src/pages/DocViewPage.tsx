@@ -187,8 +187,8 @@ export default function DocViewPage() {
           </Table.Summary.Row>
         )}
       />
-      <div className="doc-total-bar">
-        <Space size={32}>
+      <div className="mt-4 rounded-md border border-[#f0f0f0] bg-[#fafafa] px-4 py-3 text-right max-md:px-3 max-md:py-2.5 max-md:text-left">
+        <Space size={32} className="max-md:!w-full max-md:!flex-col max-md:!items-start max-md:!gap-1">
           <span>大写：{toChineseAmount(totalAmount)}</span>
           <span>已收：{fmtMoney(doc?.paidAmount)}</span>
           <span>
