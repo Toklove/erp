@@ -9,6 +9,9 @@ import { MdItem, MdPartner } from '../entity/md.entity';
 import { SysDocSeq, SysUser } from '../entity/sys.entity';
 import { createMdCache, MasterDataService, MdCache } from './master-data.service';
 
+/** 流水表固定占位日期：真实业务日期仍写入单号，流水本身跨日期连续 */
+const GLOBAL_SEQ_DATE = '1970-01-01';
+
 /** 前端提交的明细行 */
 export interface DocLineInput {
   id?: number;
@@ -279,28 +282,50 @@ export class DocService {
   // 写入
   // ---------------------------------------------------------------
 
-  /** 生成单号：{前缀}-{YYYY-MM-DD}-{5位流水}，靠行锁保证不重复 */
+  /** 生成单号：{前缀}-{YYYY-MM-DD}-{5位流水}，流水按该前缀的累计单据数递增，不按日期重置 */
   private async nextDocNo(manager: EntityManager, prefix: string, bizDate: string): Promise<string> {
     const date = (bizDate || '').slice(0, 10);
     const seqRepo = manager.getRepository(SysDocSeq);
+    // sys_doc_seq 仍用 (prefix, seq_date) 主键做行锁，但同一前缀只保留一行，流水全库连续
+    const seqDate = GLOBAL_SEQ_DATE;
 
     // orIgnore：没有这一行就插一条 current=0，有就不动
     await manager
       .createQueryBuilder()
       .insert()
       .into(SysDocSeq)
-      .values({ prefix, seqDate: date, current: 0 })
+      .values({ prefix, seqDate, current: 0 })
       .orIgnore()
       .execute();
 
     const row = await seqRepo
       .createQueryBuilder('s')
       .setLock('pessimistic_write')
-      .where('s.prefix = :prefix AND s.seqDate = :date', { prefix, date })
+      .where('s.prefix = :prefix AND s.seqDate = :seqDate', { prefix, seqDate })
       .getOne();
     if (!row) throw new BizError('单据流水生成失败，请重试');
 
-    row.current += 1;
+    const docRepo = manager.getRepository(BizDoc);
+    // 累计单据数（含已删除/历史导入单），作为流水基线
+    const total = await docRepo
+      .createQueryBuilder('d')
+      .withDeleted()
+      .where('d.docNo LIKE :like', { like: `${prefix}-%` })
+      .getCount();
+
+    // 同一天可能已存在历史单号，取当天最大流水兜底，避免唯一键冲突
+    const sameDate = await docRepo
+      .createQueryBuilder('d')
+      .withDeleted()
+      .select('d.docNo', 'docNo')
+      .where('d.docNo LIKE :like', { like: `${prefix}-${date}-%` })
+      .getRawMany<{ docNo: string }>();
+    const dateMax = sameDate.reduce((max, item) => {
+      const serial = Number.parseInt((item.docNo || '').slice(-5), 10);
+      return Number.isFinite(serial) ? Math.max(max, serial) : max;
+    }, 0);
+
+    row.current = Math.max(row.current, total, dateMax) + 1;
     await seqRepo.save(row);
 
     return `${prefix}-${date}-${String(row.current).padStart(5, '0')}`;
